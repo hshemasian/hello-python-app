@@ -22,7 +22,7 @@ A end-to-end Python Flask web application containerized with **Docker**, automat
         ├── ingress.yaml
         └── _helpers.tpl
 🧩 Additional Components & Libraries
-My Sharded Library - A modular, sharded core utility library integrated into the project architecture and automatically resolved during the CI/CD pipeline build process.
+* **[My Sharded Library](https://github.com/hshemasian/my-sharded-library.git)** - A modular, sharded core utility library integrated into the project architecture and automatically resolved during the CI/CD pipeline build process.
 
 🐳 Docker Commands
 Build the Docker Image:
