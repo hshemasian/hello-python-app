@@ -8,12 +8,12 @@ A end-to-end Python Flask web application containerized with **Docker**, automat
 
 ```text
 .
-├── Dockerfile              # Instructions to build the Docker image
-├── Jenkinsfile             # CI/CD pipeline configuration
-├── README.md               # Project documentation
-├── app.py                  # Main Python Flask application
-├── requirements.txt        # Python dependencies
-└── chart/                  # Helm chart definitions
+├── Dockerfile             # Instructions to build the Docker image
+├── Jenkinsfile            # CI/CD pipeline configuration
+├── README.md              # Project documentation
+├── app.py                 # Main Python Flask application
+├── requirements.txt       # Python dependencies
+└── chart/                 # Helm chart definitions
     ├── Chart.yaml
     ├── values.yaml
     └── templates/
@@ -21,21 +21,24 @@ A end-to-end Python Flask web application containerized with **Docker**, automat
         ├── service.yaml
         ├── ingress.yaml
         └── _helpers.tpl
+🧩 Additional Components & Libraries
+My Sharded Library - A modular, sharded core utility library integrated into the project architecture and automatically resolved during the CI/CD pipeline build process.
+
 🐳 Docker Commands
-1. Build the Docker Image
+Build the Docker Image:
+
 Bash
 docker build -t hillel456/python-devops-pipeline:latest .
-2. Push Image to Docker Hub
+Push Image to Docker Hub:
+
 Bash
 docker push hillel456/python-devops-pipeline:latest
 ☸️ Kubernetes & Helm Deployment
-1. Lint the Helm Chart
-Verify that the chart syntax and structure are correct:
+Lint the Helm Chart:
 
 Bash
 helm lint chart
-2. Install / Upgrade the Chart
-Deploy the application to your Kubernetes cluster:
+Install / Upgrade the Chart:
 
 Bash
 helm install python-devops-pipeline chart
@@ -43,8 +46,7 @@ If you make changes to the chart or values later, run:
 
 Bash
 helm upgrade python-devops-pipeline chart
-3. Verify Deployment
-Ensure all pods and services are running:
+Verify Deployment:
 
 Bash
 kubectl get all
