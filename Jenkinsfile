@@ -34,6 +34,8 @@ spec:
         string(name: 'APP_NAME', defaultValue: 'python-devops-pipeline', description: 'Name of the application / Docker image')
         string(name: 'DOCKER_USER', defaultValue: 'hillel456', description: 'Docker Hub Username')
         string(name: 'GITOPS_REPO_PATH', defaultValue: 'github.com/hshemasian/gitops.git', description: 'GitOps repository path')
+        string(name: 'DEPARTMENT', defaultValue: 'hr', description: 'Target department / Kubernetes namespace')
+        string(name: 'ENV', defaultValue: 'dev', description: 'Target environment (dev, qa, prd)')
     }
 
     environment {
@@ -94,14 +96,12 @@ spec:
                     rm -rf gitops-dir
                     git clone https://${GITHUB_CRED_USR}:${GITHUB_CRED_PSW}@${GITOPS_REPO} gitops-dir
 
-                    # עדכון ה-Tag המעודכן ב-values.yaml
-                    sed -i 's/tag: .*/tag: "${env.IMAGE_TAG}"/' gitops-dir/chart/values.yaml
-
                     # הורדה זמנית של Helm CLI לביצוע ה-template
                     curl -sSL https://get.helm.sh/helm-v3.16.1-linux-amd64.tar.gz | tar xz -C /tmp
 
-                    # בדיקת ורינדור ה-Template עם הטאג החדש
-                    /tmp/linux-amd64/helm template my-app gitops-dir/chart --set image.tag=${env.IMAGE_TAG}
+                    # רינדור ה-Template עם הטאג החדש ושמירת המניפסט המוכן בתיקיית היעד ב-GitOps
+                    mkdir -p gitops-dir/systems/${params.DEPARTMENT}/${params.ENV}
+                    /tmp/linux-amd64/helm template ${params.APP_NAME} ./chart --set image.tag=${env.IMAGE_TAG} > gitops-dir/systems/${params.DEPARTMENT}/${params.ENV}/${params.APP_NAME}.yaml
 
                     # שמירה ודחיפה ל-GitOps Repository
                     cd gitops-dir
