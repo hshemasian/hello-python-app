@@ -8,14 +8,18 @@ spec:
   replicas: {{ .Values.pods.replicas }}
   selector:
     matchLabels:
-      app: {{ .Release.Name }}
+      {{- include "flask.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
         {{- include "flask.labels" . | nindent 8 }}
+        {{- include "flask.selectorLabels" . | nindent 8 }}
     spec:
       containers:
         - name: {{ .Release.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-config
           ports:
             - containerPort: {{ .Values.service.targetPort }}
